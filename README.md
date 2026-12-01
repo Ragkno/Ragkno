@@ -130,6 +130,7 @@ Start from [`.env.example`](.env.example). The production-critical settings are:
 | `GOOGLE_REDIRECT_URI` | Drive callback, normally `https://app.example.com/api/auth/callback` |
 | `RAGKNO_DATA_DIR` | Durable runtime directory; `/data` in the Docker deployment |
 | `CHROMA_PERSIST_DIR` | Optional explicit Chroma location |
+| `VITE_MINILYTICS_SITE_ID` / `VITE_MINILYTICS_HOST` | Optional frontend **build** variables (set in Cloudflare Pages). When both are set, the site loads [Minilytics](https://github.com/surendrapandar/minilytics) analytics and records sign-up, sign-in, upload, and question events. `VITE_MINILYTICS_HOST` is the dashboard origin, for example `https://minilytics.example.com` |
 
 Never commit `.env`, provider keys, OAuth credentials, database files, uploaded documents, or vector-store data. The repository ignore rules cover these artifacts; run the readiness checks below before every public release.
 

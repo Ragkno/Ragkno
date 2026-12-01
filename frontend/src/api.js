@@ -1,3 +1,5 @@
+import { trackGoal } from './lib/analytics.js'
+
 export const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 const BASE = API_BASE
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
@@ -69,15 +71,18 @@ export async function registerUser({ name, email, password, termsAccepted }) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password, terms_accepted: termsAccepted }),
   })
+  trackGoal('signup', { method: 'password' })
   return payload
 }
 
 export async function loginWithPassword({ email, password }) {
-  return jsonRequest('/auth/login', {
+  const payload = await jsonRequest('/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
   })
+  trackGoal('login', { method: 'password' })
+  return payload
 }
 
 export async function getCurrentUser() {
@@ -108,7 +113,9 @@ export async function syncDrive(fileIds = null, options = {}) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ file_ids: fileIds }),
   })
-  return watchIngestionJob(job.job_id, options)
+  const result = await watchIngestionJob(job.job_id, options)
+  trackGoal('drive_import', { files: Array.isArray(fileIds) ? fileIds.length : 0 })
+  return result
 }
 
 export function disconnectDrive() { return jsonRequest('/drive/disconnect', { method: 'DELETE' }) }
@@ -158,6 +165,7 @@ export async function ingestFiles(files, { onProgress, signal } = {}) {
       .map((source) => `${source.display_name}: ${source.error}`)
     throw new Error(failures.join('; ') || result.message || 'No files were indexed.')
   }
+  trackGoal('document_upload', { files: files.length })
   return result
 }
 
@@ -194,12 +202,14 @@ export async function watchIngestionJob(jobId, { onProgress, signal } = {}) {
   throw new DOMException('Stopped watching indexing; server processing continues.', 'AbortError')
 }
 
-export function ingestUrl(url) {
-  return jsonRequest('/ingest/url', {
+export async function ingestUrl(url) {
+  const payload = await jsonRequest('/ingest/url', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url }),
   })
+  trackGoal('url_added')
+  return payload
 }
 
 export function getIndexedSources() { return jsonRequest('/ingest/sources') }
@@ -251,13 +261,15 @@ function queryBody(query, options = {}) {
   }
 }
 
-export function queryRAG(query, options = {}) {
-  return jsonRequest('/query', {
+export async function queryRAG(query, options = {}) {
+  const payload = await jsonRequest('/query', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(queryBody(query, options)),
     signal: options.signal,
   })
+  trackGoal('question_asked')
+  return payload
 }
 
 function parseSSEBlock(block) {
@@ -313,6 +325,7 @@ export async function queryRAGStream(query, options = {}, handlers = {}) {
         // the composer locked while waiting for a proxy/server to close its
         // keep-alive connection after the answer is already complete.
         await reader.cancel().catch(() => {})
+        trackGoal('question_asked')
         return donePayload
       }
       if (parsed.event === 'error') {
@@ -328,6 +341,7 @@ export async function queryRAGStream(query, options = {}, handlers = {}) {
     error.interrupted = receivedText
     throw error
   }
+  trackGoal('question_asked')
   return donePayload
 }
 
