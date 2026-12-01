@@ -25,7 +25,7 @@ except Exception:
 
 load_dotenv()
 
-AGENTROUTER_HEADERS = {"User-Agent": "RagKno/1.0 (+https://github.com/GitHpriyanshu23/Ragkno)"}
+AGENTROUTER_HEADERS = {"User-Agent": "RagKno/1.0 (+https://github.com/Ragkno/Ragkno)"}
 EMPTY_ANSWER_MESSAGE = "I couldn’t finish this answer. Please try asking again or rephrasing your question."
 DOCUMENT_SCOPE_MARKER = "RAGKNO_DOCUMENT_SCOPE"
 
