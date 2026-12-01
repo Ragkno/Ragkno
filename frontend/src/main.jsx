@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 import { I18nProvider } from './lib/i18n.jsx'
+import { loadAnalytics } from './lib/analytics.js'
 
 // Remove any lingering dark theme classes/attributes and clear theme preference
 try {
@@ -10,6 +11,8 @@ try {
   document.documentElement.removeAttribute('data-theme')
   localStorage.removeItem('ragkno_appearance')
 } catch {}
+
+loadAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

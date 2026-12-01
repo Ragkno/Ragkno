@@ -1,4 +1,5 @@
 import ResponseActions from './components/ResponseActions.jsx'
+import { identifyUser } from './lib/analytics.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Lenis from 'lenis'
@@ -2756,6 +2757,10 @@ export default function App() {
       ignore = true
     }
   }, [])
+
+  useEffect(() => {
+    identifyUser(user)
+  }, [user])
 
   const pushToast = useCallback((toast) => {
     if (!toast?.message) {

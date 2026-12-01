@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import SiteFooter from './SiteFooter.jsx'
 
-const updated = 'September 29, 2026'
+const updated = 'December 2, 2026'
 
 const content = {
   privacy: {
@@ -20,6 +20,10 @@ const content = {
       {
         title: 'Models and service providers',
         body: ['Relevant questions and source excerpts may be sent to the model and infrastructure providers configured for the deployment. Those providers process information to deliver the requested service under their own terms and privacy commitments.'],
+      },
+      {
+        title: 'Usage analytics',
+        body: ['To understand how RagKno is used and where visitors come from, the website loads Minilytics, Microsoft Clarity, and Cloudflare Web Analytics. They record information such as pages viewed, referring sites, approximate location derived from your IP address, browser, device, and interactions such as clicks. Minilytics also records product events such as sign-ups, sign-ins, uploads, and questions asked, without their content.', 'When you are signed in, RagKno links Minilytics activity to your internal account ID so it can understand product usage over time. Your name, email address, documents, questions, and answers are not sent to these analytics services.'],
       },
       {
         title: 'Google Drive',
@@ -80,6 +84,10 @@ const content = {
       {
         title: 'Local preferences',
         body: ['The interface may store non-sensitive display preferences in your browser. Chat messages, documents, source metadata, and answers are stored in the account-scoped backend rather than shared browser storage.'],
+      },
+      {
+        title: 'Analytics cookies',
+        body: ['Minilytics sets a first-party visitor cookie (ml_vid, about one year) and a session cookie (ml_sid, about 30 minutes) to count returning visitors and sessions without identifying you by name. Microsoft Clarity may set its own cookies to measure usage. Cloudflare Web Analytics does not use cookies. You can block or delete these cookies in your browser settings without affecting your ability to use RagKno.'],
       },
       {
         title: 'Third-party authentication',
