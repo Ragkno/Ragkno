@@ -58,7 +58,7 @@ The React client talks to FastAPI through `/api`. In production, a Cloudflare Pa
 - **Retrieval:** ChromaDB, sentence-transformers, BM25, CrossEncoder reranking
 - **Generation:** AgentRouter by default; Google Generative AI is supported as an alternative
 - **Persistence:** PostgreSQL in production, SQLite for local development, and Chroma on disk
-- **Hosting target:** Cloudflare Pages + Pages Functions for the frontend; Docker on Hugging Face Spaces for the API
+- **Hosting target:** Cloudflare Pages + Pages Functions for the frontend; Docker Compose with Caddy on an Oracle Cloud Ampere A1 instance for the API
 
 ## Quickstart
 
@@ -139,11 +139,11 @@ The supported deployment path is:
 
 1. **Cloudflare Pages** builds `frontend/` and serves the application.
 2. **Cloudflare Pages Functions** proxies `/api/*` to the backend so cookies and OAuth callbacks remain first-party.
-3. **Hugging Face Docker Space** runs FastAPI on port `7860` with one worker.
-4. **Persistent storage mounted at `/data`** preserves embeddings and model cache across Space restarts.
+3. **Docker Compose on one server** runs FastAPI on port `7860` with one worker, behind Caddy for HTTPS.
+4. **A persistent Docker volume at `/data`** preserves the Chroma index, ingestion jobs, and model cache across restarts.
 5. **Managed PostgreSQL** preserves user and conversation data.
 
-For Cloudflare Pages with an AWS EC2 backend, follow **[AWS deployment guide](docs/AWS_DEPLOYMENT.md)**. It includes the new-account free-plan limits, server setup, HTTPS, persistent storage, OAuth callbacks, and launch checks. The alternative **[Hugging Face deployment guide](docs/DEPLOYMENT.md)** describes Spaces setup and its hosting limitations.
+Follow the **[Oracle Cloud deployment guide](docs/OCI_DEPLOYMENT.md)** to run the backend on an Always Free Ampere A1 (Arm) instance. It covers free-tier limits, networking and host firewall rules, HTTPS, backups, and migrating an existing EC2 deployment. The same Compose files also run on AWS EC2 (**[AWS deployment guide](docs/AWS_DEPLOYMENT.md)**). The **[Hugging Face deployment guide](docs/DEPLOYMENT.md)** describes Spaces setup and its hosting limitations.
 
 ## API
 
@@ -188,7 +188,8 @@ frontend/                React application and Cloudflare Pages Function
 src/                     Retrieval, storage, ingestion, and Drive integration
 evaluation/              RAGAS evaluation command and sample dataset
 deploy/huggingface/      Hugging Face Space metadata template
-docs/                    Deployment guide and repository screenshots
+deploy/aws/              Provider-neutral Docker Compose and Caddy files (used on Oracle Cloud and AWS)
+docs/                    Deployment guides and repository screenshots
 .github/workflows/       CI checks
 ```
 
@@ -196,7 +197,9 @@ docs/                    Deployment guide and repository screenshots
 
 The app includes a responsive documentation experience at `/docs`. Repository documentation includes:
 
-- [Production deployment](docs/DEPLOYMENT.md)
+- [Oracle Cloud deployment](docs/OCI_DEPLOYMENT.md)
+- [AWS EC2 deployment](docs/AWS_DEPLOYMENT.md)
+- [Hugging Face Spaces deployment](docs/DEPLOYMENT.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
