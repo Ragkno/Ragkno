@@ -174,7 +174,7 @@ function AppShell({ children, toasts, onDismissToast }) {
                 </nav>
                 <div className="top-actions">
                   <a
-                    href="https://github.com/GitHpriyanshu23/Ragkno.git"
+                    href="https://github.com/Ragkno/Ragkno.git"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="navbar-github-link"
@@ -207,7 +207,7 @@ function AppShell({ children, toasts, onDismissToast }) {
                   </div>
                   <div className="mobile-menu-actions">
                     <a
-                      href="https://github.com/GitHpriyanshu23/Ragkno.git"
+                      href="https://github.com/Ragkno/Ragkno.git"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="navbar-github-link"

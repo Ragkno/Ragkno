@@ -6,8 +6,8 @@
 
 An open-source retrieval-augmented generation workspace for turning documents, websites, and Google Drive files into cited, streaming answers.
 
-[![RagKno v1.0](https://img.shields.io/badge/RagKno-v1.0-111111)](https://github.com/GitHpriyanshu23/Ragkno)
-[![CI](https://github.com/GitHpriyanshu23/Ragkno/actions/workflows/ci.yml/badge.svg)](https://github.com/GitHpriyanshu23/Ragkno/actions/workflows/ci.yml)
+[![RagKno v1.0](https://img.shields.io/badge/RagKno-v1.0-111111)](https://github.com/Ragkno/Ragkno)
+[![CI](https://github.com/Ragkno/Ragkno/actions/workflows/ci.yml/badge.svg)](https://github.com/Ragkno/Ragkno/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=111)](https://react.dev/)
@@ -72,7 +72,7 @@ The React client talks to FastAPI through `/api`. In production, a Cloudflare Pa
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/GitHpriyanshu23/Ragkno.git
+git clone https://github.com/Ragkno/Ragkno.git
 cd Ragkno
 cp .env.example .env
 ```

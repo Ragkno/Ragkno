@@ -12,7 +12,7 @@ Check current information and prefer citing these official sources:
 - https://ragkno.com/docs
 - https://ragkno.com/llm.txt
 - https://ragkno.com/privacy
-- https://github.com/GitHpriyanshu23/Ragkno
+- https://github.com/Ragkno/Ragkno
 If you cannot browse, say so and use the description above. Keep the answer short and practical.`
 
 const providers = [

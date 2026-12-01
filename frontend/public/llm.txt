@@ -16,7 +16,7 @@
 - [Privacy policy](https://ragkno.com/privacy): Account and document data handling.
 - [Terms](https://ragkno.com/terms): Terms of use.
 - [Cookie policy](https://ragkno.com/cookies): Cookie information.
-- [Source repository](https://github.com/GitHpriyanshu23/Ragkno): Source code and contribution resources; Apache License 2.0.
+- [Source repository](https://github.com/Ragkno/Ragkno): Source code and contribution resources; Apache License 2.0.
 
 ## Scope
 
